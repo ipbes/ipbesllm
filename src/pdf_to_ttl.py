@@ -2665,18 +2665,43 @@ def read_gaps(doc: pymupdf.Document, rep: Report, log: Log) -> list[Gap]:
         items = {y0 for y0, t in desc_lines if re.match(r"^(?:[•▪]|[a-z]\)\s)", t)}
         if not desc:
             break
-        # Category cells: bold lines left of the descriptions, grouped by position.
+        # Category cells: bold lines left of the descriptions, grouped by
+        # position. Dark (NXS, IAS) or white on colour (BBA); not the
+        # table's caption ("Table SPM 7 Gaps in knowledge ...") nor the
+        # column headers (white in NXS).
         cells: list[list] = []
-        for x0, y0, t, sp in sorted((ln for ln in lines if ln[0] < desc_x - 15 and ln[3].bold
-                                     and ln[3].color != WHITE), key=lambda ln: ln[1]):
-            if t.upper() in ("CATEGORY", "CATEGORIES OF KNOWLEDGE GAPS", "DESCRIPTION", "GAP"):
+        for x0, y0, t, sp in sorted((ln for ln in lines if ln[0] < desc_x - 15 and ln[3].bold),
+                                    key=lambda ln: ln[1]):
+            if t.upper() in ("CATEGORY", "CATEGORIES OF KNOWLEDGE GAPS", "DESCRIPTION", "GAP",
+                             "KNOWLEDGE GAP", "KNOWLEDGE GAPS") or re.match(r"Table\s", t):
                 continue
-            if cells and y0 - cells[-1][1] < 12:
+            white = sp.color == WHITE
+            if cells and y0 - cells[-1][1] < 12 and cells[-1][3] == white:
                 cells[-1][1] = y0
                 cells[-1][2] += " " + t
             else:
-                cells.append([y0, y0, t])
-        cats = [(y, re.sub(r"^\d+\.\s*", "", t).strip()) for y, _, t in cells]
+                cells.append([y0, y0, t, white])
+        # A white category's description, in white under its name (BBA:
+        # "1. Business-relevant data" / "Gaps characterized by a lack of
+        # data ..."): "Business-relevant data: Gaps characterized by ...".
+        notes = sorted((y0, t) for x0, y0, t, sp in lines
+                       if x0 < desc_x - 15 and not sp.bold and sp.color == WHITE)
+        for k, cell in enumerate(cells):
+            if not cell[3]:
+                continue
+            end = cells[k + 1][0] if k + 1 < len(cells) else float("inf")
+            last, words = cell[1], []
+            for y0, t in notes:
+                if cell[1] < y0 < end and y0 - last < 14:
+                    words.append(t)
+                    last = y0
+            if words:
+                text = ""
+                for t in words:
+                    text = _join(text, t, False, False)
+                name = re.sub(r"^\d+\.\s*", "", cell[2]).strip()
+                cell[2] = f"{name}: {text.strip()}"
+        cats = [(y, re.sub(r"^\d+\.\s*", "", t).strip()) for y, _, t, _ in cells]
         # A traceability column to the right (NXS): each "{" starts a row.
         trace = sorted((y0, t) for x0, y0, t, sp in lines if x0 > desc_x + 150 and not sp.bold
                        and _near(sp.size, 7.0, 0.3) and sp.color != WHITE)

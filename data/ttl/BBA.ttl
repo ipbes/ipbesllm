@@ -997,7 +997,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-2.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-4.4>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Business-relevant data: Gaps characterized by a lack of data or standardized data, and gaps in data on specific topics or that meet specific criteria" ;
     ipbes:hasDescription "Lack of consistent, self-reported, comprehensive data and information on dependencies and risks that are spatially and temporally specific to individual sectors or businesses, including data gathered by financial institutions (i.e., investors, lenders and insurers) in connection with their investees and clients" ;
     ipbes:traceability "2.2, 2.5, 4.4, 5.3.2" ;
     dcterms:identifier "BBA26-1" .
@@ -1018,7 +1018,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-5.4>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Gaps in knowledge about mechanisms linking transparency and risk disclosure (including visibility of failures) to improved biodiversity performance and outcomes, and about the conditions under which disclosure drives action" ;
     ipbes:traceability "5.4, 5.6, 5.7" ;
     dcterms:identifier "BBA26-10" .
@@ -1028,7 +1028,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-C4> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Inadequate understanding of ecological thresholds, tipping points and feedback loops and their links to the impacts of business on biodiversity" ;
     ipbes:traceability "3.2" ;
     dcterms:identifier "BBA26-11" .
@@ -1038,7 +1038,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-B5> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-6.3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Insufficient studies on the effectiveness of and attitudes towards mechanisms, including economic and financial instruments, which are designed to shift financial flows away from industries that harm biodiversity and which consider how investments drive biodiversity loss" ;
     ipbes:traceability "6.3.2" ;
     dcterms:identifier "BBA26-12" .
@@ -1056,7 +1056,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-5.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Limited verified and comparable case examples of business actions covering motivations, barriers, impacts and outcomes, and the factors underpinning success or failure to enable shared learning and improvement" ;
     ipbes:traceability "5.5, 5.6, 5.7" ;
     dcterms:identifier "BBA26-13" .
@@ -1070,7 +1070,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-4.6> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Insufficient studies on methods that can be considered robust and are most useful for particular business contexts, including comparisons of the potential for different methods to influence both biodiversity outcomes and business practices" ;
     ipbes:traceability "4.5, 4.6" ;
     dcterms:identifier "BBA26-14" .
@@ -1088,7 +1088,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.7>,
         <http://ontology.ipbes.net/report/sch/BBA26-4.3.1>,
         <http://ontology.ipbes.net/report/sch/BBA26-4.5> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Gaps in knowledge of the full array of impacts of business activities (including through the management of dependencies) on Indigenous Peoples and local communities in relation to biodiversity impacts and businesses’ responses to biodiversity loss" ;
     ipbes:traceability "2.7, 4.3.1, 4.5" ;
     dcterms:identifier "BBA26-15" .
@@ -1106,7 +1106,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-5.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7>,
         <http://ontology.ipbes.net/report/sch/BBA26-6.3> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Insufficient studies on the effectiveness in delivering positive outcomes of different mechanisms and types of action implemented by businesses and others, including mechanisms such as environmental and social impact assessments, certification schemes, behaviour change, partnerships and collaboration, and the effectiveness of policy implementation" ;
     ipbes:traceability "5.6, 5.7, 6.3" ;
     dcterms:identifier "BBA26-16" .
@@ -1116,7 +1116,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-C4> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Insufficient studies quantifying the indirect positive and negative impacts of businesses on biodiversity, including the pathways by which those impacts occur" ;
     ipbes:traceability "3.2" ;
     dcterms:identifier "BBA26-17" .
@@ -1124,7 +1124,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
 <http://ontology.ipbes.net/report/kg/BBA26-18> a ipbes:KnowledgeGap ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-3.6> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Insufficient studies of synergistic effects, interactions and trade-offs between different business impacts on cultural significance and spiritual values and of their socioeconomic implications, including assessing cumulative impacts on Indigenous Peoples and local communities and rural and urban poor communities, and designing effective mitigation measures" ;
     ipbes:traceability "3.6" ;
     dcterms:identifier "BBA26-18" .
@@ -1134,7 +1134,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-C1> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.6> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Insufficient approaches to addressing shortcomings in biodiversity accounting practices, such as the need to interlink management, financial and ecosystem/landscape accounts to provide specific, time-bound and measurable indicators for monitoring purposes, and to reflect biocentric or pluricentric world views" ;
     ipbes:traceability "4.6" ;
     dcterms:identifier "BBA26-19" .
@@ -1167,7 +1167,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-4.4>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.6.3> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Business-relevant data: Gaps characterized by a lack of data or standardized data, and gaps in data on specific topics or that meet specific criteria" ;
     ipbes:hasDescription "Lack of granular, linkable data on locations of business activities across value chains and portfolios, which would enable spatial analysis of impacts and dependencies alongside biodiversity data" ;
     ipbes:traceability "2.7, 3.3, 3.4, 4.4, 5.3.2, 5.6.3" ;
     dcterms:identifier "BBA26-2" .
@@ -1203,7 +1203,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-5.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7>,
         <http://ontology.ipbes.net/report/sch/BBA26-6.3.3> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Insufficient approaches to appropriately incorporate or interweave Indigenous and local knowledge and the values and world views of Indigenous Peoples and local communities, and to support the participation of such knowledge holders, with their free, prior and informed consent, in accordance with national legislation" ;
     ipbes:traceability "2.4, 2.7, 3.3, 3.6, 4.3.1, 4.6.2, 5.6, 5.7, 6.3.3" ;
     dcterms:identifier "BBA26-20" .
@@ -1219,7 +1219,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.4>,
         <http://ontology.ipbes.net/report/sch/BBA26-3.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-4.6.1> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Lack of consistent scenario data and established modelling approaches for biodiversity-related risks to support consistent application and comparison of methods. Specifically, long-term futures are missing or not applied consistently and comprehensively in the identification of sustainable business strategies" ;
     ipbes:traceability "2.4, 3.6, 4.6.1" ;
     dcterms:identifier "BBA26-21" .
@@ -1232,7 +1232,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-C5> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.4> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Methodological challenges in using standardized business-relevant indicators and metrics for biodiversity-related dependencies, risks and opportunities" ;
     ipbes:traceability "2.4" ;
     dcterms:identifier "BBA26-22" .
@@ -1258,7 +1258,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-5.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7.1>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Lack of robust, standardized approaches to independent verification of businesses’ claims about their contributions to, and delivery of outcomes for, biodiversity and nature’s contributions to people" ;
     ipbes:traceability "5.3.2, 5.6, 5.7.1, 5.7.2" ;
     dcterms:identifier "BBA26-23" .
@@ -1286,7 +1286,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Insufficient methods and data to translate and disaggregate global biodiversity goals into business- level, outcomes-based, time-bound targets at decision-relevant scales" ;
     ipbes:traceability "5.2.2, 5.3.2, 5.6, 5.7" ;
     dcterms:identifier "BBA26-24" .
@@ -1300,7 +1300,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.4.1>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.6.4> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Insufficient applicability of methods across scales, for example to support financial institutions in using modelled data to assess portfolios and perform more detailed/local-level studies of dependencies" ;
     ipbes:traceability "4.4.1, 5.6.4.2" ;
     dcterms:identifier "BBA26-25" .
@@ -1316,7 +1316,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.2>,
         <http://ontology.ipbes.net/report/sch/BBA26-2.3>,
         <http://ontology.ipbes.net/report/sch/BBA26-2.4> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Challenges in ensuring that methods can combine diverse data while balancing ecological, economic and social trade-offs; in fully reflecting the contributions of natural, produced, social and human capital to business activities; and in providing sufficient spatial and temporal detail" ;
     ipbes:traceability "2.2, 2.3, 2.4" ;
     dcterms:identifier "BBA26-26" .
@@ -1325,7 +1325,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:BackgroundMessage <http://ontology.ipbes.net/report/bgm/BBA26-C6> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.2.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Lack of methods that go beyond species richness and other coarse measures to incorporate information on understudied species groups and measures of functional or genetic diversity" ;
     ipbes:traceability "4.2.2" ;
     dcterms:identifier "BBA26-27" .
@@ -1338,7 +1338,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-C6> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.4> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Applicability of methods: Gaps characterized by the inability of existing methods or aspects of existing methods to address fundamental components of the relationship between business and biodiversity in the context of business decisions" ;
     ipbes:hasDescription "Lack of methods that can take into account different types of land use and reflect differences in the intensity of land use to support impact-related decision-making" ;
     ipbes:traceability "4.4" ;
     dcterms:identifier "BBA26-28" .
@@ -1361,7 +1361,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-5.2.2>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Data accessibility and transparency: Gaps characterized by insufficient flows of information, knowledge or science among groups" ;
     ipbes:hasDescription "Lack of clear consensus among consumers, investors and Governments on what constitutes an appropriate and credible business contribution to halting and reversing global biodiversity loss and securing nature’s contributions to people" ;
     ipbes:traceability "5.2.2, 5.3.2" ;
     dcterms:identifier "BBA26-29" .
@@ -1386,7 +1386,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.3>,
         <http://ontology.ipbes.net/report/sch/BBA26-4.2.2>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Business-relevant data: Gaps characterized by a lack of data or standardized data, and gaps in data on specific topics or that meet specific criteria" ;
     ipbes:hasDescription "Lack of data and models, including data to support baseline studies, especially in remote areas, on understudied subjects (e.g., invertebrates, soil organisms, marine ecosystems and genetic diversity), or on the functioning and capacity of ecosystems to provide nature’s contributions to people" ;
     ipbes:traceability "2.3, 4.2.2, 5.3.2" ;
     dcterms:identifier "BBA26-3" .
@@ -1409,7 +1409,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Data accessibility and transparency: Gaps characterized by insufficient flows of information, knowledge or science among groups" ;
     ipbes:hasDescription "Existing knowledge on biodiversity and nature’s contributions to people is not accessible to all levels of the business community, including within businesses. This includes data gathered by businesses through their monitoring programmes" ;
     ipbes:traceability "5.3.2, 4.5.4" ;
     dcterms:identifier "BBA26-30" .
@@ -1422,7 +1422,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-6.3.5> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Data accessibility and transparency: Gaps characterized by insufficient flows of information, knowledge or science among groups" ;
     ipbes:hasDescription "Existing knowledge about the diverse contexts and specific characteristics of various Indigenous Peoples and local communities, including knowledge of their distinct cultural and ecological histories, unique livelihoods, world views and traditional practices, is not accessed by or accessible to businesses" ;
     ipbes:traceability "4.5, 6.3.5" ;
     dcterms:identifier "BBA26-31" .
@@ -1434,7 +1434,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-C6> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-4.5> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Data accessibility and transparency: Gaps characterized by insufficient flows of information, knowledge or science among groups" ;
     ipbes:hasDescription "Existing knowledge about scientifically agreed/recommended methodologies is not accessed by or accessible to businesses, resulting in a disconnect between the needs of businesses to adhere to such methodologies and their applicability, availability and accessibility" ;
     ipbes:traceability "4.5" ;
     dcterms:identifier "BBA26-32" .
@@ -1462,7 +1462,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-4.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.6.3> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Data accessibility and transparency: Gaps characterized by insufficient flows of information, knowledge or science among groups" ;
     ipbes:hasDescription "Existing knowledge across businesses of their respective impacts and dependencies is typically not connected or visible to all relevant decision makers along the value chain" ;
     ipbes:traceability "4.4, 4.5, 5.3.2, 5.6.3" ;
     dcterms:identifier "BBA26-33" .
@@ -1476,7 +1476,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.3>,
         <http://ontology.ipbes.net/report/sch/BBA26-3.3> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Adoption of methods: Gaps characterized by low uptake of approaches and knowledge within specific contexts" ;
     ipbes:hasDescription "Available sociocultural methods are not often used and are difficult to standardize and scale for business use and benchmarking" ;
     ipbes:traceability "2.3, 3.3" ;
     dcterms:identifier "BBA26-34" .
@@ -1490,7 +1490,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.3>,
         <http://ontology.ipbes.net/report/sch/BBA26-3.3> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Adoption of methods: Gaps characterized by low uptake of approaches and knowledge within specific contexts" ;
     ipbes:hasDescription "Available academic methods are only partially reflected in tools aimed at businesses; those tools and the associated data are fragmented and sometimes inaccessible" ;
     ipbes:traceability "2.3, 3.3" ;
     dcterms:identifier "BBA26-35" .
@@ -1516,7 +1516,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-5.3.2>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.4>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7.3> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Adoption of methods: Gaps characterized by low uptake of approaches and knowledge within specific contexts" ;
     ipbes:hasDescription "Limited guidance and support for small and medium-sized enterprises to overcome acute capacity and resource barriers to act to address their biodiversity impacts and dependencies and to collaborate and partner with other actors in order to amplify their outcomes" ;
     ipbes:traceability "5.3.2, 5.4, 5.7.3" ;
     dcterms:identifier "BBA26-36" .
@@ -1526,7 +1526,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/bgm/BBA26-B5> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-6.2.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Adoption of methods: Gaps characterized by low uptake of approaches and knowledge within specific contexts" ;
     ipbes:hasDescription "Limited knowledge, data and documentation on Indigenous Peoples and local communities, and on their respective rights in accordance with national legislation; and in relation to benefits arising from the use of genetic resources, with due respect for free, prior and informed consent, in accordance with national legislation" ;
     ipbes:traceability "6.2.2" ;
     dcterms:identifier "BBA26-37" .
@@ -1538,7 +1538,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-2.7>,
         <http://ontology.ipbes.net/report/sch/BBA26-3.6> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Business-relevant data: Gaps characterized by a lack of data or standardized data, and gaps in data on specific topics or that meet specific criteria" ;
     ipbes:hasDescription "Lack of baseline data on the socioeconomic, cultural and environmental conditions of Indigenous Peoples and local communities, or on specific impacts on different subgroups within communities, such as women, children and older persons, prior to starting business activities, against which mitigation measures could be assessed" ;
     ipbes:traceability "2.7, 3.6" ;
     dcterms:identifier "BBA26-4" .
@@ -1547,7 +1547,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:BackgroundMessage <http://ontology.ipbes.net/report/bgm/BBA26-B5> ;
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-6.3.4> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Business-relevant data: Gaps characterized by a lack of data or standardized data, and gaps in data on specific topics or that meet specific criteria" ;
     ipbes:hasDescription "Lack of data from remote-sensing tools and technology for monitoring land and sea use and changes therein, and on business activities affecting biodiversity and nature’s contributions to people" ;
     ipbes:traceability "6.3.4" ;
     dcterms:identifier "BBA26-5" .
@@ -1575,7 +1575,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-5.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-6.3.1>,
         <http://ontology.ipbes.net/report/sch/BBA26-6.3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Business-relevant data: Gaps characterized by a lack of data or standardized data, and gaps in data on specific topics or that meet specific criteria" ;
     ipbes:hasDescription "Lack of scenarios and time series data over sufficiently long periods to show the effect of actions by businesses and others (including changes in policy) on biodiversity outcomes across national and subnational economies" ;
     ipbes:traceability "5.2.3, 5.3.2, 5.5, 6.3.1, 6.3.2" ;
     dcterms:identifier "BBA26-6" .
@@ -1603,7 +1603,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
         <http://ontology.ipbes.net/report/sch/BBA26-4.5>,
         <http://ontology.ipbes.net/report/sch/BBA26-4.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.3.2> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Incomplete knowledge within businesses of their impacts and dependencies on biodiversity and nature’s contributions to people, including in relation to how biodiversity loss translates into business risk and informs action. Beyond economic value and productivity, knowledge is lacking on sociocultural valuation, relational values, quality, sustainability, trends and risk of loss" ;
     ipbes:traceability "2.5, 2.8, 4.5, 4.6, 5.3.2" ;
     dcterms:identifier "BBA26-7" .
@@ -1619,7 +1619,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-5.6>,
         <http://ontology.ipbes.net/report/sch/BBA26-5.7> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Insufficient evidence to identify and prioritize the actions needed to incentivize businesses with the greatest responsibility for and influence on biodiversity and nature’s contributions to people to perform the most impactful actions" ;
     ipbes:traceability "5.6, 5.7" ;
     dcterms:identifier "BBA26-8" .
@@ -1629,7 +1629,7 @@ This assessment reviews and critically evaluates approaches to the measurement o
     ipbes:Report ipbes:BBA26 ;
     ipbes:SubChapter <http://ontology.ipbes.net/report/sch/BBA26-6.3.4>,
         <http://ontology.ipbes.net/report/sch/BBA26-6.3.5> ;
-    ipbes:hasCategory "Table SPM 7Gaps in knowledge and its application." ;
+    ipbes:hasCategory "Completeness of evidence: Gaps characterized by missing or underdeveloped scientific information and by a lack of availability of Indigenous and local knowledge" ;
     ipbes:hasDescription "Gaps in knowledge, data and documentation on species that are important to Indigenous Peoples and local communities and information on the rights and knowledge of Indigenous Peoples and local communities relating to benefits arising from the use of genetic resources, with due respect for free, prior and informed consent, in accordance with national legislation" ;
     ipbes:traceability "6.3.4, 6.3.5" ;
     dcterms:identifier "BBA26-9" .
