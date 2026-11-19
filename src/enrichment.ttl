@@ -16,3 +16,16 @@
 # Urban. The thesaurus has no "City" concept; its definition already
 # reads "the built-up, human-inhabited environment (cities, towns, villages)".
 th:9431 skos:altLabel "cities"@en, "towns"@en, "urban area"@en, "urban areas"@en .
+
+# Biodiversity and nature. Questions use the two interchangeably ("can
+# biodiversity provide climate solutions" for nature-based solutions).
+th:9138 skos:related th:9329 .
+
+# Nature-based solutions. Other names for them in questions and reports,
+# and the ecosystem-based approaches the reports treat alongside them
+# (GA1 D8: "Nature-based solutions with safeguards ... 37 per cent of
+# climate change mitigation"; LDR: actions on land degradation, "more than
+# one third of the most cost-effective climate mitigation").
+th:8453 skos:altLabel "natural climate solutions"@en, "nature-based climate solutions"@en,
+        "biodiversity-based solutions"@en ;
+    skos:related th:8750, th:8748, th:8780 .

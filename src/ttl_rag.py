@@ -17,6 +17,7 @@ from rag_utils import (
     embed_query, empty_results, interleave_results, named_assessments,
     select_results, strip_corpus_words,
 )
+import quantities
 from thesaurus_helper import get_thesaurus
 from settings import CHROMA_DIR
 
@@ -43,8 +44,25 @@ MAX_COUNTRY_FILTER = 100
 
 # Part of the cache keys: bump when retrieval or prompts change so stale
 # entries are never served after a code change.
-RETRIEVAL_VERSION = "8"
+RETRIEVAL_VERSION = "11"
 PROMPT_VERSION = "14"
+
+# General questions also take, per assessment, its closest SPM statements
+# (key messages, sub-messages, background messages), placed first: they are
+# what "IPBES says", and the closest one is often not among the closest
+# passages overall (GA1 D8, "Nature-based solutions with safeguards are
+# estimated to provide 37 per cent of climate change mitigation ...", is
+# GA1's 8th passage for a question on nature-based solutions, but its
+# closest SPM statement). 0 turns this off.
+SPM_STATEMENTS_K = int(os.getenv("SPM_STATEMENTS_K", "2"))
+SPM_CHUNK_TYPES = ["key", "subm"]
+
+# Questions with a share ("up to 30%", "one third"): passages with a near
+# share rank higher (see quantities.py), chosen from NUMBER_POOL_FACTOR
+# times as many passages. Remembered figures are approximate, so "up to"
+# and "more than" are not bounds.
+NUMBER_RERANK_WEIGHT = float(os.getenv("NUMBER_RERANK_WEIGHT", "0.08"))
+NUMBER_POOL_FACTOR = int(os.getenv("NUMBER_POOL_FACTOR", "4"))
 
 # List questions (all knowledge gaps, key messages, experts ...) need far
 # more than the Ollama limit (MAX_CONTEXT_CHARS, sized for an 8 GB machine):
@@ -239,15 +257,31 @@ def _query(collection, query_vector, k: int, where):
 # Thesaurus-aware re-ranking
 # ---------------------------------------------------------------------------
 
-def _rerank(question: str, results):
+def _rerank(question: str, results, keep: int | None = None):
     """Re-order one result set by vector similarity blended with the
-    thesaurus neighbourhood score (THESAURUS_RERANK_ALPHA)."""
-    th = _get_thesaurus()
-    if th is None or THESAURUS_RERANK_ALPHA <= 0.0 or not results["documents"][0]:
+    thesaurus neighbourhood score (THESAURUS_RERANK_ALPHA), plus, when the
+    question gives a share ("30%", "one third"), how close the passage's
+    shares are to it (NUMBER_RERANK_WEIGHT); keep the first `keep`."""
+    docs, dists = results["documents"][0], results["distances"][0]
+    if not docs:
         return results
-    order = th.rerank_order(question, results["documents"][0],
-                            results["distances"][0], THESAURUS_RERANK_ALPHA)
-    return select_results(results, order)
+    th = _get_thesaurus()
+    alpha = THESAURUS_RERANK_ALPHA if th is not None else 0.0
+    wanted = quantities.shares(question)
+    scores = [(1.0 - alpha) * max(0.0, 1.0 - d) for d in dists]
+    if alpha > 0.0:
+        scores = [s + alpha * th.score_chunk(question, doc) for s, doc in zip(scores, docs)]
+    if wanted and NUMBER_RERANK_WEIGHT > 0.0:
+        scores = [s + NUMBER_RERANK_WEIGHT * quantities.closeness(wanted, doc)
+                  for s, doc in zip(scores, docs)]
+    order = sorted(range(len(docs)), key=lambda i: scores[i], reverse=True)
+    return select_results(results, order[:keep] if keep else order)
+
+
+def _pool(question: str, k: int) -> int:
+    """How many passages to fetch for `k`: more when the question gives a
+    share, so a passage with a near figure further down can move up."""
+    return max(k * NUMBER_POOL_FACTOR, k + 8) if quantities.shares(question) else k
 
 
 # ---------------------------------------------------------------------------
@@ -274,7 +308,8 @@ def retrieve(
     names assessments (GA1, IAS, LDR ...) only those are searched. Typed
     results (key messages, persons ...) are concatenated, to be sorted by
     identifier later; general ones are re-ranked with the thesaurus within
-    each assessment and interleaved by rank.
+    each assessment and interleaved by rank, after each assessment's
+    SPM_STATEMENTS_K closest key messages and sub-messages.
     """
     collection = _get_collection()
 
@@ -305,15 +340,22 @@ def retrieve(
     assessments = named_assessments(question, assessments) or assessments
 
     if not assessments:
-        r = _query(collection, query_vector, k, _build_where(chunk_type, codes))
-        return _annotate_metadata(r if chunk_type else _rerank(question, r))
+        r = _query(collection, query_vector, k if chunk_type else _pool(question, k),
+                   _build_where(chunk_type, codes))
+        return _annotate_metadata(r if chunk_type else _rerank(question, r, keep=k))
 
-    per_assessment_results, errors = [], []
+    per_assessment_results, spm_results, errors = [], [], []
     for a in assessments:
         where = _build_where(chunk_type, codes, assessment=a)
 
         try:
-            r = _query(collection, query_vector, k, where)
+            r = _query(collection, query_vector, k if chunk_type else _pool(question, k), where)
+            # General questions: the assessment's closest SPM statements too.
+            spm = None
+            if not chunk_type and SPM_STATEMENTS_K > 0:
+                spm = _query(collection, query_vector, _pool(question, SPM_STATEMENTS_K), {"$and": [
+                    {"assessment": a}, {"chunk_type": {"$in": SPM_CHUNK_TYPES}}]})
+                spm = _rerank(question, spm, keep=SPM_STATEMENTS_K)
         except Exception as e:  # noqa: BLE001
             logger.warning(f"Per-assessment query failed for {a!r}: {e}")
             errors.append(e)
@@ -321,11 +363,14 @@ def retrieve(
 
         # Tag each returned metadata with the assessment so downstream
         # code (and the LLM context) can show where it came from.
-        for m in r["metadatas"][0]:
-            m.setdefault("assessment", a)
+        for res in (r, spm) if spm else (r,):
+            for m in res["metadatas"][0]:
+                m.setdefault("assessment", a)
 
+        if spm and spm["documents"][0]:
+            spm_results.append(spm)
         if r["documents"][0]:
-            per_assessment_results.append(r if chunk_type else _rerank(question, r))
+            per_assessment_results.append(r if chunk_type else _rerank(question, r, keep=k))
 
     if not per_assessment_results:
         if errors and len(errors) == len(assessments):
@@ -335,7 +380,15 @@ def retrieve(
         return empty_results()
 
     merge = concat_results if chunk_type else interleave_results
-    results = _annotate_metadata(merge(per_assessment_results))
+    merged = merge(per_assessment_results)
+    if spm_results:
+        # The SPM statements first (each assessment's best, then its second),
+        # then the other passages, without repeating a statement found by both.
+        spm = interleave_results(spm_results)
+        seen = set(spm["ids"][0])
+        merged = concat_results([spm, select_results(
+            merged, [i for i, x in enumerate(merged["ids"][0]) if x not in seen])])
+    results = _annotate_metadata(merged)
     return _keep_numbered_chapters(results, question) if chunk_type == "chapter" else results
 
 
@@ -372,6 +425,18 @@ def plan_query(question: str, k: int = 5) -> dict:
 # Chunk-type inference
 # ---------------------------------------------------------------------------
 
+# "Figure" meaning a number, not an illustration: "I recall a figure like up
+# to 30%", "the figure of 37 per cent", "what figures for funding ...". A
+# figure with a number or SPM after it ("Figure SPM.2", "figure 3") is an
+# illustration; so are "figures" asked to show or illustrate something.
+_FIGURE_AS_NUMBER = re.compile(
+    r"\bfigures?\s+(?:like|of|around|such as|close to|near|similar to|up to)\b"
+    r"|\bfigures?\b(?:\s+\S+){0,5}?\s+\d[\d.,]*\s*(?:%|per\s*cent|percent|billion|million|trillion)"
+    r"|\d[\d.,]*\s*(?:%|per\s*cent|percent|billion|million|trillion)\s+figures?\b",
+    re.IGNORECASE,
+)
+
+
 def _infer_chunk_type(question: str) -> str | None:
     q = question.lower()
 
@@ -383,7 +448,7 @@ def _infer_chunk_type(question: str) -> str | None:
         return "subm"
     if "background message" in q:
         return "bgm"
-    if "illustration" in q or "figure" in q:
+    if "illustration" in q or ("figure" in q and not _FIGURE_AS_NUMBER.search(question)):
         return "il"
     if ASKS_FOR_REFERENCES.search(question):
         return "ref"

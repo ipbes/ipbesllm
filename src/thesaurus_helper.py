@@ -170,7 +170,10 @@ class ThesaurusHelper:
 
     @staticmethod
     def _normalize(text: str) -> str:
-        return re.sub(r"\s+", " ", (text or "").strip().lower())
+        """Lower case, single spaces, and hyphens between letters as spaces,
+        so "nature based solutions" finds "Nature-based solutions"."""
+        text = re.sub(r"(?<=\w)[-‐‑–](?=\w)", " ", (text or "").strip().lower())
+        return re.sub(r"\s+", " ", text)
 
     def _get_concept(self, uri: str) -> Concept:
         if uri not in self._concept_cache:
