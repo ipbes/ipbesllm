@@ -211,9 +211,11 @@ AZURE_RETRIES = 2
 
 @lru_cache(maxsize=1)
 def azure_client():
+    # openai.Timeout, not httpx.Timeout: openai 3.x is built on httpx2, which
+    # refuses httpx's class ("Invalid timeout ... got <class 'httpx.Timeout'>").
     return openai.OpenAI(base_url=_azure_base_url(AZURE_OPENAI_ENDPOINT),
                          api_key=AZURE_OPENAI_API_KEY, max_retries=AZURE_RETRIES,
-                         timeout=httpx.Timeout(AZURE_TIMEOUT, connect=10))
+                         timeout=openai.Timeout(AZURE_TIMEOUT, connect=10))
 
 
 class GenerationCancelled(Exception):
