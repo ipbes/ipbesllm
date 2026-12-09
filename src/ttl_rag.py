@@ -12,7 +12,7 @@ from cache import CACHE_VERSION, PIPELINE_ID, cache, make_key
 from geo import canonical_country, country_code_for_label, infer_country_names
 from rag_utils import (
     ASKS_FOR_REFERENCES, EMBED_MODEL, LLM_MODEL, MAX_CONTEXT_CHARS, NUM_CTX, USE_AZURE, chat,
-    chroma_client,
+    chroma_client, map_searches,
     concat_results,
     embed_query, empty_results, interleave_results, named_assessments,
     select_results, strip_corpus_words,
@@ -344,17 +344,26 @@ def retrieve(
                    _build_where(chunk_type, codes))
         return _annotate_metadata(r if chunk_type else _rerank(question, r, keep=k))
 
-    per_assessment_results, spm_results, errors = [], [], []
-    for a in assessments:
-        where = _build_where(chunk_type, codes, assessment=a)
+    # All the searches first (at the same time with Azure AI Search), then
+    # the ranking, one assessment at a time. General questions also take
+    # each assessment's closest SPM statements.
+    wanted = [(k if chunk_type else _pool(question, k),
+               _build_where(chunk_type, codes, assessment=a)) for a in assessments]
+    with_spm = not chunk_type and SPM_STATEMENTS_K > 0
+    if with_spm:
+        wanted += [(_pool(question, SPM_STATEMENTS_K), {"$and": [
+            {"assessment": a}, {"chunk_type": {"$in": SPM_CHUNK_TYPES}}]}) for a in assessments]
+    found = map_searches(lambda w: _query(collection, query_vector, *w), wanted)
 
+    per_assessment_results, spm_results, errors = [], [], []
+    for i, a in enumerate(assessments):
         try:
-            r = _query(collection, query_vector, k if chunk_type else _pool(question, k), where)
-            # General questions: the assessment's closest SPM statements too.
-            spm = None
-            if not chunk_type and SPM_STATEMENTS_K > 0:
-                spm = _query(collection, query_vector, _pool(question, SPM_STATEMENTS_K), {"$and": [
-                    {"assessment": a}, {"chunk_type": {"$in": SPM_CHUNK_TYPES}}]})
+            r = found[i]
+            spm = found[len(assessments) + i] if with_spm else None
+            for res in (r, spm):
+                if isinstance(res, Exception):
+                    raise res
+            if spm:
                 spm = _rerank(question, spm, keep=SPM_STATEMENTS_K)
         except Exception as e:  # noqa: BLE001
             logger.warning(f"Per-assessment query failed for {a!r}: {e}")

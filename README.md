@@ -231,6 +231,9 @@ Put the source files in `data/` (see [Project structure](#project-structure)), t
 | `RAG_CACHE_VERSION` | `v1` | Change to ignore all cached entries |
 | `NUMBER_RERANK_WEIGHT`, `NUMBER_POOL_FACTOR` | `0.08`, `4` | Questions with a share ("30%", "one third"): weight of a passage's near share in the ranking, and how many more passages to rank |
 | `SPM_STATEMENTS_K` | `2` | SPM key messages and sub-messages taken per assessment, first, for general TTL questions (0: off) |
+| `SEARCH_BACKEND` | `chroma` | `azure`: search Azure AI Search instead (`azure_search_store.py`; copy the data with `azure_search_copy.py`, compare with `search_backend_compare.py`) |
+| `AZURE_SEARCH_ENDPOINT`, `AZURE_SEARCH_API_KEY` | — | The search service: an admin key to copy, a query key to search |
+| `AZURE_SEARCH_PREFIX`, `AZURE_SEARCH_EXACT` | `ibok`, `1` | Start of our index names; `0`: approximate search |
 | `DATA_BUNDLE_URL` | — | Deployed app: where to download the data bundle |
 | `FEEDBACK_CONTAINER_URL` | — | Where to store answer ratings (Azure Blob container) |
 | `LOCAL_EMBEDDINGS` | — | `1`: embed questions in the app with nomic-embed-text, for data indexed with Ollama |

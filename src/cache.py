@@ -46,16 +46,28 @@ _loop_lock = threading.Lock()
 
 def run_sync(coro):
     """Run a coroutine on this module's long-lived event loop and wait."""
+    async def guarded():
+        # A SystemExit ("collection not found") would end the loop's thread,
+        # and every later question would wait for ever.
+        try:
+            return await coro
+        except SystemExit as exc:
+            raise RuntimeError(str(exc)) from exc
+
     global _loop
     with _loop_lock:
         if _loop is None:
             _loop = asyncio.new_event_loop()
             threading.Thread(target=_loop.run_forever, name="cache-event-loop",
                              daemon=True).start()
-    return asyncio.run_coroutine_threadsafe(coro, _loop).result()
+    return asyncio.run_coroutine_threadsafe(guarded(), _loop).result()
 
 
 def make_key(*parts: Any) -> str:
+    # Read here, not at import: .env is loaded by then. Azure AI Search and
+    # Chroma results are kept apart; keys for Chroma are unchanged.
+    if os.getenv("SEARCH_BACKEND", "").strip().lower() == "azure":
+        parts = (*parts, "azure-search")
     raw = json.dumps(parts, sort_keys=True, default=str, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 

@@ -19,6 +19,7 @@ import socket
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from urllib.parse import urlparse
 
@@ -100,15 +101,52 @@ _chroma_lock = threading.Lock()
 
 
 def chroma_client():
-    """The process's one Chroma client, for the RAG modules. Chroma can fail
-    ("Could not connect to tenant default_tenant") when two threads create
-    clients at the same moment, e.g. the app's warm-up and a first question.
+    """The process's one search client, for the RAG modules: Chroma or, with
+    SEARCH_BACKEND=azure, Azure AI Search behind the same interface
+    (azure_search_store.py). Chroma can fail ("Could not connect to tenant
+    default_tenant") when two threads create clients at the same moment,
+    e.g. the app's warm-up and a first question.
     """
     global _chroma
     with _chroma_lock:
         if _chroma is None:
-            _chroma = chromadb.PersistentClient(path=str(settings.CHROMA_DIR))
+            if search_backend() == "azure":
+                from azure_search_store import AzureSearchClient
+                _chroma = AzureSearchClient()
+            else:
+                _chroma = chromadb.PersistentClient(path=str(settings.CHROMA_DIR))
         return _chroma
+
+
+def search_backend() -> str:
+    value = os.getenv("SEARCH_BACKEND", "chroma").strip().lower() or "chroma"
+    if value not in ("chroma", "azure"):
+        raise SystemExit(f"SEARCH_BACKEND must be chroma or azure, not {value!r}")
+    return value
+
+
+def set_search_backend(backend: str) -> None:
+    """Switch backend in this process (search_backend_compare.py)."""
+    global _chroma
+    with _chroma_lock:
+        if search_backend() != backend:
+            os.environ["SEARCH_BACKEND"] = backend
+            _chroma = None
+
+
+def map_searches(search, items: list) -> list:
+    """[search(item)], in order; at the same time with Azure, where each is a
+    network call (a general question makes 28). A failed one gives its
+    exception, for the caller to handle."""
+    def one(item):
+        try:
+            return search(item)
+        except Exception as exc:  # noqa: BLE001
+            return exc
+    if search_backend() == "azure" and len(items) > 1:
+        with ThreadPoolExecutor(max_workers=min(len(items), 16)) as pool:
+            return list(pool.map(one, items))
+    return [one(item) for item in items]
 
 
 class _AzureEmbedClient:

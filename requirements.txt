@@ -32,6 +32,9 @@ anyio==4.15.1
 # Logging and web app
 loguru==0.7.3
 streamlit==1.65.0
+# The chat API for IBOK (api.py)
+fastapi==0.165.0
+uvicorn==0.54.0
 
 # Tests (PYTHONPATH=src python -m pytest src/test_xml_loader.py)
 pytest==9.1.1

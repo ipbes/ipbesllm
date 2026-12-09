@@ -11,7 +11,7 @@ from cache import CACHE_VERSION, cache, make_key
 from geo import infer_country_names  # noqa: F401
 from rag_utils import (
     ASKS_FOR_REFERENCES, EMBED_MODEL, GET_PAGE, LLM_MODEL, MAX_CONTEXT_CHARS, NUM_CTX, chat,
-    chroma_client,
+    chroma_client, map_searches,
     embed_query, interleave_results, named_assessments, select_results,
     strip_corpus_words,
 )
@@ -203,13 +203,14 @@ def retrieve(
     wheres = [{"$and": [f, body]} if body else f for f in files] or [body]
 
     parts = []
-    for where in wheres:
-        raw = collection.query(
-            query_embeddings=[vector],
-            n_results=fetch_k,
-            where=where,
-            include=["documents", "metadatas", "distances"],
-        )
+    for raw in map_searches(lambda where: collection.query(
+        query_embeddings=[vector],
+        n_results=fetch_k,
+        where=where,
+        include=["documents", "metadatas", "distances"],
+    ), wheres):
+        if isinstance(raw, Exception):
+            raise raw
         docs, dists = raw["documents"][0], raw["distances"][0]
         if rerank and docs:
             order = get_thesaurus().rerank_order(

@@ -1,0 +1,15 @@
+# Nothing goes into the image unless listed here: no .env, history or ratings.
+*
+!src
+!requirements-api.txt
+!data
+data/*
+!data/rdf
+!chroma
+chroma/*
+!chroma/assessments.json
+!chroma/pdf_index.json
+**/__pycache__
+**/.env*
+src/*_test.py
+src/static
