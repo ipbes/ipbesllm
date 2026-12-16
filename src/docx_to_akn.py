@@ -1323,6 +1323,12 @@ _DATE_RANGE = re.compile(
     rf"(\d{{1,2}})(?:\s+{_M})?(?:\s+(\d{{4}}))?\s*(?:–|-|—|to)\s*\d{{1,2}}\s+{_M}\s+(\d{{4}})")
 _ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
              "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth"]
+# The session's dates on the masthead: "3–8 February 2026", "21-26 January
+# 2013", "29 April–4 May 2019", "28 August–2 September 2023".
+_MONTH = "(?:" + "|".join(m.capitalize() for m in MONTHS) + ")"
+_SESSION_DATES = re.compile(
+    rf"(?P<d1>\d{{1,2}})(?:\s+(?P<m1>{_MONTH}))?(?:\s+(?P<y1>\d{{4}}))?\s*(?:–|-|—|to)\s*"
+    rf"(?P<d2>\d{{1,2}})\s+(?P<m2>{_MONTH})\s+(?P<y2>\d{{4}})")
 
 
 @dataclass
@@ -1330,15 +1336,28 @@ class Info:
     session: str
     date: str               # first day of the session, YYYY-MM-DD
     title: str
-    place: str
+    place: str              # the masthead's place and dates, as printed
     symbol: str
     session_label: str = ""         # "Onzième session", as on a translation's cover
     translation: bool = False       # a translation of the English report
+    end: str = ""                   # last day of the session, YYYY-MM-DD
 
 
-def translation_info(bld: Builder, english: Info) -> Info:
-    """A translation's metadata: the work's (session, date, symbol) from the
-    English report; the title, session line and place from its own cover."""
+def session_dates(text: str):
+    """(first day, last day, where the dates start in `text`) from a masthead
+    line, or None."""
+    m = _SESSION_DATES.search(text)
+    if not m:
+        return None
+
+    def iso(day, month, year):
+        return f"{year}-{MONTHS.index(month.lower()) + 1:02d}-{int(day):02d}"
+    return (iso(m["d1"], m["m1"] or m["m2"], m["y1"] or m["y2"]),
+            iso(m["d2"], m["m2"], m["y2"]), m.start())
+
+
+def _cover_lines(bld: Builder) -> list[str]:
+    """The cover's text, line by line, tables included."""
     lines = []
     for b in bld.preface:
         if b.kind == "table":
@@ -1348,22 +1367,31 @@ def translation_info(bld: Builder, english: Info) -> Info:
                         lines += [norm(x) for x in plain(p).split("\n") if norm(x)]
         else:
             lines.append(b.text)
-    title = next((b.text for b in bld.preface if b.kind != "table" and b.style == "BB_Title"), "") \
-        or next((x for x in lines if _is_report_title(x)), "") or english.title
-    label = place = ""
-    year = english.date[:4]
+    return lines
+
+
+def _session_lines(lines: list[str], year: str) -> tuple[str, str]:
+    """(session line, place line) of the masthead: "Twelfth session", then
+    "Manchester, United Kingdom ..., 3–8 February 2026" (in a translation
+    the place may run onto a second line: "... 16 de diciembre" / "de 2024")."""
     for k, line in enumerate(lines):
         if not (re.search(LANG["session"], line, re.IGNORECASE) and len(line) < 60):
             continue
-        # The place and dates, on one or two lines ("... 16 de diciembre" / "de 2024").
         for after in (lines[k + 1:k + 2], lines[k + 1:k + 3]):
-            if after and year in " ".join(after):
-                label, place = line, " ".join(after)
-                break
-        if label:
-            break
+            if after and year and year in " ".join(after):
+                return line, " ".join(after)
+    return "", ""
+
+
+def translation_info(bld: Builder, english: Info) -> Info:
+    """A translation's metadata: the work's (session, dates, symbol) from the
+    English report; the title, session line and place from its own cover."""
+    lines = _cover_lines(bld)
+    title = next((b.text for b in bld.preface if b.kind != "table" and b.style == "BB_Title"), "") \
+        or next((x for x in lines if _is_report_title(x)), "") or english.title
+    label, place = _session_lines(lines, english.date[:4])
     return Info(english.session, english.date, title, place, english.symbol,
-                session_label=label, translation=True)
+                session_label=label, translation=True, end=english.end)
 
 
 def document_info(path: Path, bld: Builder, all_blocks: list[Block]) -> Info:
@@ -1398,8 +1426,22 @@ def document_info(path: Path, bld: Builder, all_blocks: list[Block]) -> Info:
     for b in front:
         if b.style == "AA_Title" and _DATE_RANGE.search(b.text):
             place = b.text
+    # The masthead: the line after the session's ("Twelfth session").
+    _, line = _session_lines(_cover_lines(bld), date[:4])
+    place = line if session_dates(line) else place
+    dates = session_dates(place)
     symbol_match = _SYMBOL.search(tables + " " + front_text)
-    return Info(session, date, title, place, symbol_match.group(0) if symbol_match else "")
+    return Info(session, date, title, place, symbol_match.group(0) if symbol_match else "",
+                end=dates[1] if dates else "")
+
+
+def meeting(session: str) -> dict:
+    """Where the session met ([meetings] in the settings), {} if not given."""
+    return CONFIG.get("meetings", {}).get(str(session), {})
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
 # ---------------------------------------------------------------------------
@@ -1469,7 +1511,84 @@ class Writer:
             refs = etree.SubElement(meta, akn("references"), source=c["source"])
             etree.SubElement(refs, akn("TLCOrganization"), eId=org["eId"], href=org["href"],
                              showAs=org["showAs"])
+            self.meeting_references(refs)
         return meta
+
+    # the meeting ------------------------------------------------------------
+    def meeting_references(self, refs) -> None:
+        """The session, its place and its first and last days, which the
+        masthead line refers to (AKN4UN part 2, 6.2: <location>, <event>,
+        <docDate refersTo="#startDate">)."""
+        info, where = self.info, meeting(self.info.session)
+        ontology = "/akn/ontology"
+        if where.get("code"):
+            etree.SubElement(refs, akn("TLCLocation"), eId="meetingCountry",
+                             href=f"{ontology}/locations/{where['code'].lower()}",
+                             showAs=where["country"])
+            if where.get("city"):
+                etree.SubElement(refs, akn("TLCLocation"), eId="meetingCity",
+                                 href=f"{ontology}/locations/{where['code'].lower()}/{_slug(where['city'])}",
+                                 showAs=where["city"])
+        if info.session:
+            name = f"{_ORDINALS[int(info.session) - 1].capitalize()} session of the Plenary"
+            etree.SubElement(refs, akn("TLCEvent"), eId="session",
+                             href=f"{ontology}/events/{CONFIG['identification']['country']}/"
+                                  f"{CONFIG['identification']['actor']}/{info.session}",
+                             showAs=name)
+        if info.end:
+            etree.SubElement(refs, akn("TLCConcept"), eId="startDate",
+                             href=f"{ontology}/concepts/startDate", showAs="First day of the session")
+            etree.SubElement(refs, akn("TLCConcept"), eId="endDate",
+                             href=f"{ontology}/concepts/endDate", showAs="Last day of the session")
+
+    def masthead_place(self, p) -> None:
+        """"Manchester, United Kingdom ..., 3–8 February 2026" with the city,
+        the country and both dates marked up; the words as printed."""
+        info, where = self.info, meeting(self.info.session)
+        dates = session_dates(info.place) if not info.translation else None
+        if not dates or not info.end:
+            # A translation: its wording of the dates is not read here. The
+            # session's dates are in <references>, from the English report.
+            etree.SubElement(p, akn("docDate"), date=info.date).text = info.place
+            return
+        start, end, at = dates
+        place = info.place[:at]
+        last = p
+
+        def text(value):
+            if last is p:
+                p.text = (p.text or "") + value
+            else:
+                last.tail = (last.tail or "") + value
+
+        # The city and the country where they are printed (2013-2: "Turkey").
+        names = []
+        if where.get("city"):
+            names.append((where["city"], "#meetingCity"))
+        for country in [where.get("country")] + list(where.get("printed", [])):
+            if country:
+                names.append((country, "#meetingCountry"))
+        pattern = "|".join(re.escape(n) for n, _ in sorted(names, key=lambda n: -len(n[0])))
+        found = {n: ref for n, ref in names}
+        cursor = 0
+        for m in re.finditer(rf"\b(?:{pattern})\b", place) if pattern else ():
+            text(place[cursor:m.start()])
+            last = etree.SubElement(p, akn("location"), refersTo=found[m.group(0)])
+            last.text = m.group(0)
+            cursor = m.end()
+        text(place[cursor:])
+
+        # "3–8 February 2026": the first day as printed, then the last.
+        printed = info.place[at:]
+        cut = re.match(r"(\d{1,2}(?:\s+\S+)?(?:\s+\d{4})?)\s*(–|-|—|to)\s*", printed)
+        event = etree.SubElement(p, akn("event"), refersTo="#session")
+        first = etree.SubElement(event, akn("docDate"), date=start, refersTo="#startDate")
+        first.text = cut.group(1)
+        first.tail = printed[cut.end(1):cut.end()]
+        etree.SubElement(event, akn("docDate"), date=end, refersTo="#endDate").text = \
+            printed[cut.end():].rstrip()
+        last = event
+        text(printed[len(printed.rstrip()):])
 
     # inline ----------------------------------------------------------------
     def inline(self, parent: etree._Element, spans: list[Span], eid: str):
@@ -1632,7 +1751,7 @@ class Writer:
                 f"{_ORDINALS[int(info.session) - 1].capitalize()} session"
         if info.place:
             p = etree.SubElement(preface, akn("p"), eId="preface__p_4")
-            etree.SubElement(p, akn("docDate"), date=info.date).text = info.place
+            self.masthead_place(p)
 
     def document(self, bld: Builder) -> etree._Element:
         root = etree.Element(akn("akomaNtoso"), nsmap={None: AKN_NS})

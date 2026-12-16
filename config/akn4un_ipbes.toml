@@ -200,3 +200,24 @@ report = '.{0,100}报告\s*$'
 not_headings = ["第", "表", "图"]
 rule = '第\s*\d+\s*条'
 session = '届会议'
+
+# Where each session of the Plenary met, by session number: the city and
+# country recorded in <references> (TLCLocation) and marked up in the
+# masthead line "Manchester, United Kingdom ..., 3–8 February 2026". The
+# masthead keeps its printed wording ("Antalya, Turkey"); the names here are
+# the current ones. The dates are read from the masthead.
+#   code    ISO 3166-1 alpha-3 country code, used in the place IRIs
+#   online  a session held online (no place)
+[meetings]
+1 = { city = "Bonn", country = "Germany", code = "DEU" }
+2 = { city = "Antalya", country = "Türkiye", code = "TUR", printed = ["Turkey"] }
+3 = { city = "Bonn", country = "Germany", code = "DEU" }
+4 = { city = "Kuala Lumpur", country = "Malaysia", code = "MYS" }
+5 = { city = "Bonn", country = "Germany", code = "DEU" }
+6 = { city = "Medellin", country = "Colombia", code = "COL" }
+7 = { city = "Paris", country = "France", code = "FRA" }
+8 = { online = true }
+9 = { city = "Bonn", country = "Germany", code = "DEU" }
+10 = { city = "Bonn", country = "Germany", code = "DEU" }
+11 = { city = "Windhoek", country = "Namibia", code = "NAM" }
+12 = { city = "Manchester", country = "United Kingdom of Great Britain and Northern Ireland", code = "GBR" }
