@@ -1377,9 +1377,18 @@ def _session_lines(lines: list[str], year: str) -> tuple[str, str]:
     for k, line in enumerate(lines):
         if not (re.search(LANG["session"], line, re.IGNORECASE) and len(line) < 60):
             continue
-        for after in (lines[k + 1:k + 2], lines[k + 1:k + 3]):
+        for n in (2, 3):
+            after = lines[k + 1:k + n]
             if after and year and year in " ".join(after):
-                return line, " ".join(after)
+                # A line ending in a comma goes on: "2026年2月3日至8日，" /
+                # "大不列颠及北爱尔兰联合王国曼彻斯特" (Chinese, IPBES-12).
+                while after[-1].rstrip().endswith((",", "，", "、")) and k + len(after) + 1 < len(lines):
+                    after.append(lines[k + len(after) + 1])
+                # No space after a full-width comma (Chinese).
+                text = after[0]
+                for part in after[1:]:
+                    text += ("" if text.endswith(("，", "、")) else " ") + part
+                return line, text
     return "", ""
 
 
